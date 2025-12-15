@@ -12,8 +12,10 @@ app.get('/', (req, res) => {
 })
 
 io.on('connection', (socket) => {
-    console.log('user connected');
-})
+  socket.on('chat message', (msg) => {
+    io.emit('chat message', msg);
+  });
+});
 
 server.listen(3000, () => {
     console.log('listening on : 3000');
